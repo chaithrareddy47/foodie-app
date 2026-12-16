@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react"
 import RestaurantCard from "./RestaurantCard"
 import { SWIGGY_URL } from "../utils/data"
+import { Link } from "react-router-dom"
 
 
 const Body = () => {
   const [restroList,setRestroList] = useState([])
   const [allRestro,setAllRestro] = useState([])
+  const [search,setSearch] = useState("")
 
   
 
@@ -32,16 +34,26 @@ const handleTopRated = ()=>{
 
 const handleClear = ()=>{
   setRestroList(allRestro)
+  setSearch("")
+  
 }
+const handleSearch = ()=>{
+  const searchRestro = allRestro.filter((data) => data.info.name.toLowerCase().includes(search.toLowerCase()))
+  // console.log(searchRestro);
+  setRestroList(searchRestro)
+  
+}
+
   
   return (
     <div className="body-container">
       <div className="search">
         <div>
           <input type="text" placeholder="search"
-          
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           />
-        <button>search</button>
+        <button onClick={handleSearch}>search</button>
         </div>
       <button onClick={handleTopRated}>Top Rated</button>
       <button onClick={handleClear}>clear</button>
@@ -49,7 +61,11 @@ const handleClear = ()=>{
       <div className="restro-details">
        {
         restroList.map((data) => (
-          <RestaurantCard key={data?.info?.id} resObj={data} />
+          <Link  key={data?.info?.id}
+          to={`/restaurant/${data?.info?.id}`}
+          >
+          <RestaurantCard resObj={data} />
+          </Link>
         ))
        }
       </div>

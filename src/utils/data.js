@@ -1,6 +1,8 @@
 export const SWIGGY_URL = "https://namastedev.com/api/v1/listRestaurants"
 
-export const MENU_URL ="https://namastedev.com/api/v1/listRestaurantMenu/123456"
+export const MENU_URL ="https://namastedev.com/api/v1/listRestaurantMenu/"
+
+export const CDN_URL = 'https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/'
 
 
 
