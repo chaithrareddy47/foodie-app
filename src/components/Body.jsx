@@ -3,12 +3,19 @@ import RestaurantCard from "./RestaurantCard"
 
 import { Link } from "react-router-dom"
 import useFetch from "../hooks/useFetch"
+import useOnlineStatus from "../hooks/useOnlineStatus"
+
 
 
 const Body = () => {
   
   const restaurants = useFetch();
-  console.log(restaurants);
+  // console.log(restaurants);
+  const isOnline = useOnlineStatus()
+  // console.log(isOnline);
+  
+
+  
   const [restroList,setRestroList] = useState([])
   const [search,setSearch] = useState("")
 
@@ -42,7 +49,7 @@ const handleSearch = ()=>{
 }
 
   
-  return (
+  return !isOnline? <p>Looks like your offline</p> :(
     <div className="body-container">
       <div className="search">
         <div>
@@ -54,6 +61,7 @@ const handleSearch = ()=>{
         </div>
       <button onClick={handleTopRated}>Top Rated</button>
       <button onClick={handleClear}>clear</button>
+     
       </div>
       <div className="restro-details">
        {

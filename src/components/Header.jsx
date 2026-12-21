@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom"
+import useOnlineStatus from "../hooks/useOnlineStatus"
 
 
 const Header = () => {
+  const isOnlineStatus = useOnlineStatus()
   return (
     <div className="header-component">
       <div>
@@ -21,6 +23,9 @@ const Header = () => {
         </ul>
       </div>
       <div className="nav-cart">
+         {
+        isOnlineStatus ? "🟢" : "🚫"
+      }
         <p>Cart</p>
         <button>Login</button>
       </div>

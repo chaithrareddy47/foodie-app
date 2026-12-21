@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 const useOnlineStatus = () => {
@@ -7,15 +8,17 @@ const useOnlineStatus = () => {
     const handleOnline = () => {
       setIsOnline(true);
     };
+
     const handleOffline = () => {
       setIsOnline(false);
     };
 
     window.addEventListener("online", handleOnline);
-    window.addEventListener("online", handleOffline);
+    window.addEventListener("offline", handleOffline);
+
     return () => {
       window.removeEventListener("online", handleOnline);
-      window.removeEventListener("online", handleOffline);
+      window.removeEventListener("offline", handleOffline);
     };
   }, []);
 

@@ -14,7 +14,7 @@ class About extends Component{
     const fetchGitData=async()=>{
       const data = await fetch('https://api.github.com/users/chaithrareddy47')
       const response = await data.json()
-      console.log(response);
+      // console.log(response);
       this.setState({
         userInfo:response,
       })
