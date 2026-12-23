@@ -1,4 +1,6 @@
 import { CDN_URL } from "../utils/cdn"
+
+
 const RestaurantCard = ({resObj}) => {
     const {name,cloudinaryImageId,cuisines,avgRating} = resObj?.info
   return (

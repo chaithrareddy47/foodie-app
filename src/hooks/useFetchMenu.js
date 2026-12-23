@@ -12,17 +12,19 @@ const useFetchMenu = (resId)=>{
               if(!data.ok){
                 throw new Error("Something went wrong")
               }
-
                 const response = await data.json()
-                // console.log(response);
-                const menuData = response?.data?.cards?.find((data) => (data?.groupedCard?.cardGroupMap?.REGULAR?.cards))
                 
-                const menuCard = menuData?.groupedCard?.cardGroupMap?.REGULAR?.cards?.find((data) => data?.card?.card?.itemCards)
-                // console.log(menuCard);
-    
-                const items = menuCard?.card?.card?.itemCards
-                console.log(items);
-                setMenuItems(items)   
+
+                const menuItems = response.data.cards.find((data) => data?.groupedCard)
+                // console.log(menuItems);
+
+                const items = menuItems?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter((data) => data?.card?.card["@type"] === "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory")
+                
+                const allItems = items.flatMap((data) => data?.card?.card )
+                
+                console.log(allItems);
+                setMenuItems(allItems)
+  
             } catch (error) {
                 console.log(error.message);
                 

@@ -8,33 +8,24 @@ const RestaurantMenu = () => {
     const {resId}  = useParams() 
     // console.log(resId)
 
+
     const menuItems = useFetchMenu(resId)
+    console.log(menuItems);
+    
+    
+
+    
 
     
   return (
     <div>
-      {
-        menuItems.map((data) => {
-            const {id,name,imageId,price} = data?.card?.info;
-            return(
-                 <div key={id} className="menu">
-                    <div className="menu-card">
-                        <img src={`${CDN_URL}${imageId}`}
-                        alt={`${name}`}
-                        />
-                            <p>{name}</p>
-                        <p>{price}</p>
-                        
-                        <div>
-                            <button>Add</button>
-                        </div>
-                      
-                    </div>
-                    
-                 </div>
-            )
-        })
-      }
+     {
+      menuItems.map((data) => {
+        return (
+          <h1>{data.title}</h1>
+        )
+      })
+     }
     </div>
   )
 }

@@ -4,8 +4,11 @@ import RestaurantCard from "./RestaurantCard"
 import { Link } from "react-router-dom"
 import useFetch from "../hooks/useFetch"
 import useOnlineStatus from "../hooks/useOnlineStatus"
+import withVegLabel from "../hooks/withVegLabel"
 
 
+
+const VegRestaurantCard = withVegLabel(RestaurantCard)
 
 const Body = () => {
   
@@ -22,12 +25,6 @@ const Body = () => {
   useEffect(()=>{
 setRestroList(restaurants)
   },[restaurants])
-
-
-
-  
-
-
 
 const handleTopRated = ()=>{
   const topRated = restaurants.filter((data) => (data.info.avgRating > 4.5))
@@ -69,7 +66,13 @@ const handleSearch = ()=>{
           <Link  key={data?.info?.id}
           to={`/restaurant/${data?.info?.id}`}
           >
-          <RestaurantCard resObj={data} />
+          {
+            data.info.veg === true ? (
+              <VegRestaurantCard resObj={data}/>
+            ) : (
+              <RestaurantCard resObj={data} />
+            )
+          }
           </Link>
         ))
        }
