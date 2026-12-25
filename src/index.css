@@ -75,3 +75,9 @@ gap: 20px;
 .menu{
     margin: 20px;
 }
+
+.accor{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

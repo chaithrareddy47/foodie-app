@@ -20,10 +20,11 @@ const useFetchMenu = (resId)=>{
 
                 const items = menuItems?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter((data) => data?.card?.card["@type"] === "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory")
                 
-                const allItems = items.flatMap((data) => data?.card?.card )
+            setMenuItems(items)
+
+               
                 
-                console.log(allItems);
-                setMenuItems(allItems)
+               
   
             } catch (error) {
                 console.log(error.message);

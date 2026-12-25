@@ -11,21 +11,36 @@ const RestaurantMenu = () => {
 
     const menuItems = useFetchMenu(resId)
     console.log(menuItems);
-    
-    
-
-    
-
+  
     
   return (
     <div>
-     {
-      menuItems.map((data) => {
+    {
+      menuItems.map((category) => {
+        
+        const {title} = category?.card?.card
+        
         return (
-          <h1>{data.title}</h1>
+          <div>
+           <div className="accor">
+             <h1>{title}</h1>
+            <p>⬇️</p>
+           </div>
+            {
+              category.card.card.itemCards.map((item)=>{
+                return(
+                  <div key={item.card.info.id}>
+                  <p>{item.card.info.name}</p>
+                  </div>
+                )
+              })
+            }
+          </div>
         )
       })
-     }
+    }
+
+     
     </div>
   )
 }
